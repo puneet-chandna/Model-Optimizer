@@ -51,6 +51,7 @@ utils
       enable_cp_ttt_patch
       get_conversation_input_ids
       get_default_attention_mask_and_position_ids
+      get_last_complete_checkpoint
       get_ttt_msk_func
       is_speculative_config
       load_vlm_or_llm

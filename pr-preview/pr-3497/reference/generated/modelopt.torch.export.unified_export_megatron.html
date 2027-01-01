@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>unified_export_megatron - Model Optimizer 0.0.1.dev1+g83249a85c</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="fastgen" href="modelopt.torch.fastgen.html" /><link rel="prev" title="unified_export_hf_streaming" href="modelopt.torch.export.unified_export_hf_streaming.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>unified_export_megatron - Model Optimizer 0.0.1.dev1+g11e5232aa</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="fastgen" href="modelopt.torch.fastgen.html" /><link rel="prev" title="unified_export_hf_streaming" href="modelopt.torch.export.unified_export_hf_streaming.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -144,6 +144,10 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.eval.html">eval</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="modelopt.eval.kld.html">kld</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -197,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -331,6 +336,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.model_quant.html">model_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.prq.html">prq</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
@@ -349,11 +355,13 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.hlm.html">hlm</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.solospec.html">solospec</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
 </ul>
@@ -412,7 +420,6 @@ data-aria-dark="Switch to auto color mode">
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#modelopt.torch.export.unified_export_megatron.export_mcore_gpt_to_hf"><code class="docutils literal notranslate"><span class="pre">export_mcore_gpt_to_hf()</span></code></a></li>
-<li><a class="reference internal" href="#modelopt.torch.export.unified_export_megatron.import_mcore_gpt_from_hf"><code class="docutils literal notranslate"><span class="pre">import_mcore_gpt_from_hf()</span></code></a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -465,15 +472,12 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.unified_export_megatron.export_mcore_gpt_to_hf" title="modelopt.torch.export.unified_export_megatron.export_mcore_gpt_to_hf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_mcore_gpt_to_hf</span></code></a></p></td>
 <td><p>Export Megatron Core GPTModel to unified checkpoint and save to export_dir.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.unified_export_megatron.import_mcore_gpt_from_hf" title="modelopt.torch.export.unified_export_megatron.import_mcore_gpt_from_hf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">import_mcore_gpt_from_hf</span></code></a></p></td>
-<td><p>Import GPTModel state_dict from supported HuggingFace pretrained model path.</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 <dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.export.unified_export_megatron.export_mcore_gpt_to_hf">
-<span class="sig-name descname"><span class="pre">export_mcore_gpt_to_hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrained_model_name_or_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_extra_modules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.bfloat16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/tmp'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trust_remote_code</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moe_router_dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clamp_kv_cache_scales</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.unified_export_megatron.export_mcore_gpt_to_hf" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">export_mcore_gpt_to_hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrained_model_name_or_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_extra_modules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.bfloat16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/tmp'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trust_remote_code</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moe_router_dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clamp_kv_cache_scales</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_mtp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.unified_export_megatron.export_mcore_gpt_to_hf" title="Link to this definition">#</a></dt>
 <dd><p>Export Megatron Core GPTModel to unified checkpoint and save to export_dir.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -487,11 +491,12 @@ The source’s non-model files (tokenizer, processor, generation config, remote 
 are copied into the export from a local directory only; for a model ID they are
 skipped with a warning. Get a local copy first with
 <cite>modelopt.torch.export.ensure_local_checkpoint</cite> to include them.</p></li>
-<li><p><strong>export_extra_modules</strong> (<em>bool</em>) – If True, export extra modules like eagle_module. Otherwise,
-only export the base model.</p></li>
+<li><p><strong>export_extra_modules</strong> (<em>bool</em>) – If True, export extra modules like an EAGLE-3 eagle_module.
+Otherwise, only export the base model.</p></li>
 <li><p><strong>dtype</strong> (<em>dtype</em>) – The weights data type to export the unquantized layers.</p></li>
 <li><p><strong>export_dir</strong> (<em>Path</em><em> | </em><em>str</em>) – The target export path.</p></li>
 <li><p><strong>clamp_kv_cache_scales</strong> (<em>bool</em>) – Whether to clamp FP8 KV cache scaling factors to at least 1.0.</p></li>
+<li><p><strong>export_mtp</strong> (<em>bool</em>) – Include MTP predictors, or clear their HF config counts when False.</p></li>
 <li><p><strong>trust_remote_code</strong> (<em>bool</em>)</p></li>
 <li><p><strong>moe_router_dtype</strong> (<em>dtype</em><em> | </em><em>None</em>)</p></li>
 </ul>
@@ -503,9 +508,8 @@ Megatron-Bridge’s <code class="docutils literal notranslate"><span class="pre"
 <code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge/export_quantized_megatron_to_hf.py</span></code> does this and copies the
 source’s non-model files. It checks only what Megatron-Bridge can export: otherwise it
 falls back to this function, which exports the checkpoint only within its own limits (see
-below). <code class="docutils literal notranslate"><span class="pre">save_hf_pretrained_modelopt</span></code> needs a Megatron-Bridge newer than the one in
-<code class="docutils literal notranslate"><span class="pre">nemo:26.10</span></code>; ModelOpt tests it at the commit <code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge/README.md</span></code>
-names. To call it directly, from the quantized model chunks and the local HF source
+below). <code class="docutils literal notranslate"><span class="pre">save_hf_pretrained_modelopt</span></code> needs Megatron-Bridge 0.8 (<code class="docutils literal notranslate"><span class="pre">nemo:26.12</span></code>) or
+newer. To call it directly, from the quantized model chunks and the local HF source
 checkpoint:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">bridge</span> <span class="o">=</span> <span class="n">AutoBridge</span><span class="o">.</span><span class="n">from_hf_pretrained</span><span class="p">(</span><span class="n">hf_path</span><span class="p">)</span>
 </span><span data-line="2"><span class="n">bridge</span><span class="o">.</span><span class="n">save_hf_pretrained_modelopt</span><span class="p">(</span><span class="n">model_chunks</span><span class="p">,</span> <span class="n">export_dir</span><span class="p">,</span> <span class="n">source_path</span><span class="o">=</span><span class="n">hf_path</span><span class="p">)</span>
@@ -520,50 +524,21 @@ whole loaded model. For a VLM checkpoint that holds only the language model, loa
 weights first (<code class="docutils literal notranslate"><span class="pre">bridge.load_hf_weights(model_chunks,</span> <span class="pre">hf_path)</span></code>) and the checkpoint over
 them, as the example does; unlike this function, Megatron-Bridge doesn’t copy the vision
 tower from <code class="docutils literal notranslate"><span class="pre">source_path</span></code>.</p>
+<p>Export an EAGLE-3 draft (<code class="docutils literal notranslate"><span class="pre">export_extra_modules=True</span></code>) at any parallelism with
+<code class="xref py py-func docutils literal notranslate"><span class="pre">export_megatron_speculative_draft()</span></code> instead.</p>
 <p>Megatron-Bridge doesn’t export these yet:</p>
 <ul class="simple">
-<li><p>GGML / IQ formats;</p></li>
-<li><p>EAGLE modules (<code class="docutils literal notranslate"><span class="pre">export_extra_modules=True</span></code>);</p></li>
 <li><p>models whose Megatron-Bridge bridge post-processes the exported weights (e.g.
-Nemotron 3.5 Super VL);</p></li>
-<li><p>KV-cache quantizers, with a Megatron-Bridge older than NVIDIA-NeMo/Megatron-Bridge#7057
-(including the commit the README names).</p></li>
+Nemotron 3.5 Super VL).</p></li>
 </ul>
 <p>This function covers them only for the architectures in its rule tables
-(<code class="docutils literal notranslate"><span class="pre">modelopt/torch/export/plugins/mcore_*.py</span></code>) and at TP=1 (GGML / IQ formats also at
-PP=1). A quantized base model also needs a weight format it records in the quantization
-metadata; the separate EAGLE draft export doesn’t. For example, it has no rules for
-Gemma3-VL or Megatron-Bridge 0.8’s hybrid Qwen3.5 (which it refuses), and writes no
-quantization metadata when only KV-cache quantizers are enabled.</p>
-<p>Neither path exports these:</p>
-<ul class="simple">
-<li><p>Medusa heads: Megatron-Bridge won’t add them, and this function fails for a Medusa model
-with <code class="docutils literal notranslate"><span class="pre">export_extra_modules=True</span></code>.</p></li>
-<li><p>Uniform INT8 weight-only checkpoints: Megatron-Bridge can’t pack INT8 weight-only
-layers, and this function writes no quantization metadata for such a checkpoint.</p></li>
-</ul>
-</div>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="modelopt.torch.export.unified_export_megatron.import_mcore_gpt_from_hf">
-<span class="sig-name descname"><span class="pre">import_mcore_gpt_from_hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrained_model_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workspace_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.bfloat16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trust_remote_code</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moe_router_dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.unified_export_megatron.import_mcore_gpt_from_hf" title="Link to this definition">#</a></dt>
-<dd><p>Import GPTModel state_dict from supported HuggingFace pretrained model path.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>model</strong> (<em>Module</em>) – The Megatron Core GPTModel instance.</p></li>
-<li><p><strong>pretrained_model_path</strong> (<em>str</em>) – A path to a <em>directory</em> containing model weights saved using
-[<cite>~PreTrainedModel.save_pretrained</cite>], e.g., <cite>./my_model_directory/</cite>.</p></li>
-<li><p><strong>workspace_dir</strong> (<em>str</em><em> | </em><em>None</em>) – The directory to save the workspace.</p></li>
-<li><p><strong>dtype</strong> (<em>dtype</em>) – The weights data type to import.</p></li>
-<li><p><strong>trust_remote_code</strong> (<em>bool</em>) – If True, this allows importing from a wider range of sources.</p></li>
-<li><p><strong>moe_router_dtype</strong> (<em>dtype</em><em> | </em><em>None</em>) – The data type to import the moe router weights.</p></li>
-</ul>
-</dd>
-</dl>
-<div class="deprecated">
-<p><span class="versionmodified deprecated">Deprecated since version 0.49.0: </span>Use Megatron-Bridge’s <code class="docutils literal notranslate"><span class="pre">AutoBridge</span></code> to load Hugging Face checkpoints instead.</p>
+(<code class="docutils literal notranslate"><span class="pre">modelopt/torch/export/plugins/mcore_*.py</span></code>) and at TP=1. A quantized base model also
+needs a weight format it records in the quantization metadata; the separate EAGLE draft
+export doesn’t. For example, it has no rules for Gemma3-VL or Megatron-Bridge 0.8’s hybrid
+Qwen3.5 (which it refuses), and writes no quantization metadata when only KV-cache
+quantizers are enabled.</p>
+<p>Neither path exports Medusa heads: Megatron-Bridge won’t add them, and this function fails
+for a Medusa model with <code class="docutils literal notranslate"><span class="pre">export_extra_modules=True</span></code>.</p>
 </div>
 </dd></dl>
 

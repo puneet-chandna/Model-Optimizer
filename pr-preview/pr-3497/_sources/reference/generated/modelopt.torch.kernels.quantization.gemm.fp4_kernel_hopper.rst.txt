@@ -38,5 +38,6 @@ fp4\_kernel\_hopper
       :nosignatures:
    
       fp4_fake_quant_block
+      fp4_fake_quant_grouped
    
    

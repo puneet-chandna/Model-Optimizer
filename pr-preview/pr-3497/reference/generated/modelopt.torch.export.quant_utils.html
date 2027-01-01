@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>quant_utils - Model Optimizer 0.0.1.dev1+g83249a85c</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="quantized_weight_export" href="modelopt.torch.export.quantized_weight_export.html" /><link rel="prev" title="quant_format" href="modelopt.torch.export.quant_format.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>quant_utils - Model Optimizer 0.0.1.dev1+g11e5232aa</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="quantized_weight_export" href="modelopt.torch.export.quantized_weight_export.html" /><link rel="prev" title="quant_format" href="modelopt.torch.export.quant_format.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -144,6 +144,10 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.eval.html">eval</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="modelopt.eval.kld.html">kld</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -197,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -331,6 +336,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.model_quant.html">model_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.prq.html">prq</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
@@ -349,11 +355,13 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.hlm.html">hlm</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.solospec.html">solospec</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
 </ul>
@@ -413,6 +421,7 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#modelopt.torch.export.quant_utils.adjust_attn_amax_values"><code class="docutils literal notranslate"><span class="pre">adjust_attn_amax_values()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.quant_utils.all_items_same"><code class="docutils literal notranslate"><span class="pre">all_items_same()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.export.quant_utils.assert_prq_exportable"><code class="docutils literal notranslate"><span class="pre">assert_prq_exportable()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.quant_utils.from_quantized_weight"><code class="docutils literal notranslate"><span class="pre">from_quantized_weight()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.quant_utils.fuse_prequant_layernorm"><code class="docutils literal notranslate"><span class="pre">fuse_prequant_layernorm()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.quant_utils.fuse_prequant_to_linear"><code class="docutils literal notranslate"><span class="pre">fuse_prequant_to_linear()</span></code></a></li>
@@ -437,6 +446,7 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.export.quant_utils.sync_tied_input_amax"><code class="docutils literal notranslate"><span class="pre">sync_tied_input_amax()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.quant_utils.to_quantized_weight"><code class="docutils literal notranslate"><span class="pre">to_quantized_weight()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.quant_utils.uses_iq_quantization"><code class="docutils literal notranslate"><span class="pre">uses_iq_quantization()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.export.quant_utils.uses_prq_quantization"><code class="docutils literal notranslate"><span class="pre">uses_prq_quantization()</span></code></a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -492,77 +502,83 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.all_items_same" title="modelopt.torch.export.quant_utils.all_items_same"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_items_same</span></code></a></p></td>
 <td><p>Checks if all elements in the provided list are the same.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.from_quantized_weight" title="modelopt.torch.export.quant_utils.from_quantized_weight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_quantized_weight</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.assert_prq_exportable" title="modelopt.torch.export.quant_utils.assert_prq_exportable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">assert_prq_exportable</span></code></a></p></td>
+<td><p>Refuse, before export changes anything, PRQ layers that the packed export cannot write.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.from_quantized_weight" title="modelopt.torch.export.quant_utils.from_quantized_weight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_quantized_weight</span></code></a></p></td>
 <td><p>Converts the quantized weight to the target torch_dtype format.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.fuse_prequant_layernorm" title="modelopt.torch.export.quant_utils.fuse_prequant_layernorm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fuse_prequant_layernorm</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.fuse_prequant_layernorm" title="modelopt.torch.export.quant_utils.fuse_prequant_layernorm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fuse_prequant_layernorm</span></code></a></p></td>
 <td><p>Scales layernorm weights with avg_pre_quant_scale of the modules list and sets pre_quant_scales to be deleted.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.fuse_prequant_to_linear" title="modelopt.torch.export.quant_utils.fuse_prequant_to_linear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fuse_prequant_to_linear</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.fuse_prequant_to_linear" title="modelopt.torch.export.quant_utils.fuse_prequant_to_linear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fuse_prequant_to_linear</span></code></a></p></td>
 <td><p>Fuse pre_quant_scale to the linear weights if possible.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_activation_scaling_factor" title="modelopt.torch.export.quant_utils.get_activation_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_activation_scaling_factor</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_activation_scaling_factor" title="modelopt.torch.export.quant_utils.get_activation_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_activation_scaling_factor</span></code></a></p></td>
 <td><p>Returns the activation scaling factor.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_kv_cache_bias" title="modelopt.torch.export.quant_utils.get_kv_cache_bias"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_kv_cache_bias</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_kv_cache_bias" title="modelopt.torch.export.quant_utils.get_kv_cache_bias"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_kv_cache_bias</span></code></a></p></td>
 <td><p>Returns the kv_cache bias if _bias_value is set.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_kv_cache_dtype" title="modelopt.torch.export.quant_utils.get_kv_cache_dtype"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_kv_cache_dtype</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_kv_cache_dtype" title="modelopt.torch.export.quant_utils.get_kv_cache_dtype"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_kv_cache_dtype</span></code></a></p></td>
 <td><p>Returns the kv_cache dtype.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_kv_cache_scaling_factor" title="modelopt.torch.export.quant_utils.get_kv_cache_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_kv_cache_scaling_factor</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_kv_cache_scaling_factor" title="modelopt.torch.export.quant_utils.get_kv_cache_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_kv_cache_scaling_factor</span></code></a></p></td>
 <td><p>Get the K and V BMM scaling factors for the self attention module.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_prequant_scaling_factor" title="modelopt.torch.export.quant_utils.get_prequant_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_prequant_scaling_factor</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_prequant_scaling_factor" title="modelopt.torch.export.quant_utils.get_prequant_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_prequant_scaling_factor</span></code></a></p></td>
 <td><p>Returns the prequant scaling factor.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_quant_config" title="modelopt.torch.export.quant_utils.get_quant_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_quant_config</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_quant_config" title="modelopt.torch.export.quant_utils.get_quant_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_quant_config</span></code></a></p></td>
 <td><p>Generate quantization config for a model.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_quantization_format" title="modelopt.torch.export.quant_utils.get_quantization_format"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_quantization_format</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_quantization_format" title="modelopt.torch.export.quant_utils.get_quantization_format"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_quantization_format</span></code></a></p></td>
 <td><p>Return the first enabled weight quantization format in a module tree.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_scaling_factor" title="modelopt.torch.export.quant_utils.get_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_scaling_factor</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_scaling_factor" title="modelopt.torch.export.quant_utils.get_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_scaling_factor</span></code></a></p></td>
 <td><p>Returns scaling factor from the quantizer as torch.Tensor.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_weight_block_size" title="modelopt.torch.export.quant_utils.get_weight_block_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_weight_block_size</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_weight_block_size" title="modelopt.torch.export.quant_utils.get_weight_block_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_weight_block_size</span></code></a></p></td>
 <td><p>Returns the weight block size.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_weight_scaling_factor" title="modelopt.torch.export.quant_utils.get_weight_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_weight_scaling_factor</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_weight_scaling_factor" title="modelopt.torch.export.quant_utils.get_weight_scaling_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_weight_scaling_factor</span></code></a></p></td>
 <td><p>Returns the weight scaling factor.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_weight_scaling_factor_2" title="modelopt.torch.export.quant_utils.get_weight_scaling_factor_2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_weight_scaling_factor_2</span></code></a></p></td>
-<td><p>Returns the secondary weight scaling factor.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.get_weight_scaling_factor_2" title="modelopt.torch.export.quant_utils.get_weight_scaling_factor_2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_weight_scaling_factor_2</span></code></a></p></td>
+<td><p>Return the secondary weight scaling factor when the weight uses one.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.has_quantized_modules" title="modelopt.torch.export.quant_utils.has_quantized_modules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">has_quantized_modules</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.has_quantized_modules" title="modelopt.torch.export.quant_utils.has_quantized_modules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">has_quantized_modules</span></code></a></p></td>
 <td><p>Check if a model has any quantized modules.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.maybe_transpose_expert_weight_dimensions" title="modelopt.torch.export.quant_utils.maybe_transpose_expert_weight_dimensions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maybe_transpose_expert_weight_dimensions</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.maybe_transpose_expert_weight_dimensions" title="modelopt.torch.export.quant_utils.maybe_transpose_expert_weight_dimensions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maybe_transpose_expert_weight_dimensions</span></code></a></p></td>
 <td><p>Transpose the last two dimensions of expert weights.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.pack_int4_in_uint8" title="modelopt.torch.export.quant_utils.pack_int4_in_uint8"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pack_int4_in_uint8</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.pack_int4_in_uint8" title="modelopt.torch.export.quant_utils.pack_int4_in_uint8"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pack_int4_in_uint8</span></code></a></p></td>
 <td><p>Packs the INT4 weights into uint8 tensor.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.postprocess_state_dict" title="modelopt.torch.export.quant_utils.postprocess_state_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">postprocess_state_dict</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.postprocess_state_dict" title="modelopt.torch.export.quant_utils.postprocess_state_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">postprocess_state_dict</span></code></a></p></td>
 <td><p>Filters out keys related to weight quantizers and updates KV cache related keys.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.preprocess_linear_fusion" title="modelopt.torch.export.quant_utils.preprocess_linear_fusion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">preprocess_linear_fusion</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.preprocess_linear_fusion" title="modelopt.torch.export.quant_utils.preprocess_linear_fusion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">preprocess_linear_fusion</span></code></a></p></td>
 <td><p>Preprocess the quantized linears that we plan to fuse.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.process_layer_quant_config" title="modelopt.torch.export.quant_utils.process_layer_quant_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">process_layer_quant_config</span></code></a></p></td>
-<td><p>Processes per layer quantization information for TRTLLM export to quant_cfg.json.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.process_layer_quant_config" title="modelopt.torch.export.quant_utils.process_layer_quant_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">process_layer_quant_config</span></code></a></p></td>
+<td><p>Build deployment metadata, retaining a per-layer map when explicitly requested.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.seed_carried_over_exclusions" title="modelopt.torch.export.quant_utils.seed_carried_over_exclusions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">seed_carried_over_exclusions</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.seed_carried_over_exclusions" title="modelopt.torch.export.quant_utils.seed_carried_over_exclusions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">seed_carried_over_exclusions</span></code></a></p></td>
 <td><p>Add carried-weight module names to an already-built <code class="docutils literal notranslate"><span class="pre">quant_config</span></code>'s exclusions.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.sync_tied_input_amax" title="modelopt.torch.export.quant_utils.sync_tied_input_amax"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sync_tied_input_amax</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.sync_tied_input_amax" title="modelopt.torch.export.quant_utils.sync_tied_input_amax"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sync_tied_input_amax</span></code></a></p></td>
 <td><p>Max-merge <code class="docutils literal notranslate"><span class="pre">input_quantizer</span></code> amaxes across modules that share a weight, in place.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.to_quantized_weight" title="modelopt.torch.export.quant_utils.to_quantized_weight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_quantized_weight</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.to_quantized_weight" title="modelopt.torch.export.quant_utils.to_quantized_weight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_quantized_weight</span></code></a></p></td>
 <td><p>Converts the weight to the quantized (packed) format.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.uses_iq_quantization" title="modelopt.torch.export.quant_utils.uses_iq_quantization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">uses_iq_quantization</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.uses_iq_quantization" title="modelopt.torch.export.quant_utils.uses_iq_quantization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">uses_iq_quantization</span></code></a></p></td>
 <td><p>Whether any weight quantizer in <code class="docutils literal notranslate"><span class="pre">module</span></code> or its children targets a GGML format.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.quant_utils.uses_prq_quantization" title="modelopt.torch.export.quant_utils.uses_prq_quantization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">uses_prq_quantization</span></code></a></p></td>
+<td><p>Whether any enabled quantizer in <code class="docutils literal notranslate"><span class="pre">module</span></code> uses the PRQ backend.</p></td>
 </tr>
 </tbody>
 </table>
@@ -577,6 +593,25 @@ data-aria-dark="Switch to auto color mode">
 <dt class="sig sig-object py" id="modelopt.torch.export.quant_utils.all_items_same">
 <span class="sig-name descname"><span class="pre">all_items_same</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item_list</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.quant_utils.all_items_same" title="Link to this definition">#</a></dt>
 <dd><p>Checks if all elements in the provided list are the same.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.export.quant_utils.assert_prq_exportable">
+<span class="sig-name descname"><span class="pre">assert_prq_exportable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_fused_experts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.quant_utils.assert_prq_exportable" title="Link to this definition">#</a></dt>
+<dd><p>Refuse, before export changes anything, PRQ layers that the packed export cannot write.</p>
+<p><code class="docutils literal notranslate"><span class="pre">prq.pack_weight</span></code> repeats the per-weight checks, but by then earlier layers are packed.
+<code class="docutils literal notranslate"><span class="pre">keep_fused_experts</span></code> is the no-gather export’s, whose fused experts PRQ cannot pack.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<em>Module</em>)</p></li>
+<li><p><strong>keep_fused_experts</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -812,7 +847,7 @@ for diffusion models, whose attention quantizers do not represent a cache.</p></
 <dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.export.quant_utils.get_weight_scaling_factor_2">
 <span class="sig-name descname"><span class="pre">get_weight_scaling_factor_2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'weight'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.quant_utils.get_weight_scaling_factor_2" title="Link to this definition">#</a></dt>
-<dd><p>Returns the secondary weight scaling factor.</p>
+<dd><p>Return the secondary weight scaling factor when the weight uses one.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -821,7 +856,7 @@ for diffusion models, whose attention quantizers do not represent a cache.</p></
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Tensor</em></p>
+<dd class="field-even"><p><em>Tensor</em> | <em>None</em></p>
 </dd>
 </dl>
 </dd></dl>
@@ -920,8 +955,15 @@ undeclared genuine shares and coincidental collisions.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.export.quant_utils.process_layer_quant_config">
-<span class="sig-name descname"><span class="pre">process_layer_quant_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_config_dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.quant_utils.process_layer_quant_config" title="Link to this definition">#</a></dt>
-<dd><p>Processes per layer quantization information for TRTLLM export to quant_cfg.json.</p>
+<span class="sig-name descname"><span class="pre">process_layer_quant_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_config_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expert_formats</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_mixed_precision</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.quant_utils.process_layer_quant_config" title="Link to this definition">#</a></dt>
+<dd><p>Build deployment metadata, retaining a per-layer map when explicitly requested.</p>
+<p><code class="docutils literal notranslate"><span class="pre">expert_formats</span></code> adds the per-expert formats of fused-experts containers, which
+<code class="docutils literal notranslate"><span class="pre">layer_config_dict</span></code> records as one entry, to the mixed-format experts warning.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>force_mixed_precision</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -1009,6 +1051,22 @@ unrelated unsupported quantizer elsewhere in the model cannot turn the check int
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.export.quant_utils.uses_prq_quantization">
+<span class="sig-name descname"><span class="pre">uses_prq_quantization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.quant_utils.uses_prq_quantization" title="Link to this definition">#</a></dt>
+<dd><p>Whether any enabled quantizer in <code class="docutils literal notranslate"><span class="pre">module</span></code> uses the PRQ backend.</p>
+<p>Only the in-memory Hugging Face export packs PRQ weights; the other exporters check this to
+refuse a PRQ model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>module</strong> (<em>Module</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
 </dd>
 </dl>
 </dd></dl>

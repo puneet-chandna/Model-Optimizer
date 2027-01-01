@@ -38,6 +38,5 @@ unified\_export\_megatron
       :nosignatures:
    
       export_mcore_gpt_to_hf
-      import_mcore_gpt_from_hf
    
    

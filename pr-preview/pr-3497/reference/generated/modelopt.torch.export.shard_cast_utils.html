@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>shard_cast_utils - Model Optimizer 0.0.1.dev1+g83249a85c</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="transformer_engine" href="modelopt.torch.export.transformer_engine.html" /><link rel="prev" title="registry" href="modelopt.torch.export.registry.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>shard_cast_utils - Model Optimizer 0.0.1.dev1+g11e5232aa</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="transformer_engine" href="modelopt.torch.export.transformer_engine.html" /><link rel="prev" title="registry" href="modelopt.torch.export.registry.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -144,6 +144,10 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.eval.html">eval</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="modelopt.eval.kld.html">kld</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -197,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -331,6 +336,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.model_quant.html">model_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.prq.html">prq</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
@@ -349,11 +355,13 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.hlm.html">hlm</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.solospec.html">solospec</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
 </ul>
@@ -413,8 +421,10 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.build_w13_amax_overrides"><code class="docutils literal notranslate"><span class="pre">build_w13_amax_overrides()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.build_w13_kmax_overrides"><code class="docutils literal notranslate"><span class="pre">build_w13_kmax_overrides()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.dequantize_fp8_ue8m0_to_bf16"><code class="docutils literal notranslate"><span class="pre">dequantize_fp8_ue8m0_to_bf16()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.dequantize_mxfp4_to_bf16"><code class="docutils literal notranslate"><span class="pre">dequantize_mxfp4_to_bf16()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.mxfp4_kmax"><code class="docutils literal notranslate"><span class="pre">mxfp4_kmax()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.quantize_bf16_to_fp8_ue8m0"><code class="docutils literal notranslate"><span class="pre">quantize_bf16_to_fp8_ue8m0()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.quantize_mxfp4_to_nvfp4"><code class="docutils literal notranslate"><span class="pre">quantize_mxfp4_to_nvfp4()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.quantize_mxfp4_to_nvfp4_lossless"><code class="docutils literal notranslate"><span class="pre">quantize_mxfp4_to_nvfp4_lossless()</span></code></a></li>
 </ul>
@@ -472,11 +482,17 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.build_w13_kmax_overrides" title="modelopt.torch.export.shard_cast_utils.build_w13_kmax_overrides"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_w13_kmax_overrides</span></code></a></p></td>
 <td><p>Return one shared E8M0 maximum exponent for each fused w1/w3 pair.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.dequantize_mxfp4_to_bf16" title="modelopt.torch.export.shard_cast_utils.dequantize_mxfp4_to_bf16"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dequantize_mxfp4_to_bf16</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.dequantize_fp8_ue8m0_to_bf16" title="modelopt.torch.export.shard_cast_utils.dequantize_fp8_ue8m0_to_bf16"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dequantize_fp8_ue8m0_to_bf16</span></code></a></p></td>
+<td><p>Decode a native DSV4 FP8 matrix with square UE8M0 blocks into BF16.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.dequantize_mxfp4_to_bf16" title="modelopt.torch.export.shard_cast_utils.dequantize_mxfp4_to_bf16"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dequantize_mxfp4_to_bf16</span></code></a></p></td>
 <td><p>Dequantize packed MXFP4 weights and E8M0 scales to BF16.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.mxfp4_kmax" title="modelopt.torch.export.shard_cast_utils.mxfp4_kmax"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mxfp4_kmax</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.mxfp4_kmax" title="modelopt.torch.export.shard_cast_utils.mxfp4_kmax"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mxfp4_kmax</span></code></a></p></td>
 <td><p>Return the largest non-zero unbiased exponent in an E8M0 scale tensor.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.quantize_bf16_to_fp8_ue8m0" title="modelopt.torch.export.shard_cast_utils.quantize_bf16_to_fp8_ue8m0"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quantize_bf16_to_fp8_ue8m0</span></code></a></p></td>
+<td><p>Encode a finite BF16 matrix as native DSV4 FP8 weights and uint8 UE8M0 scales.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.export.shard_cast_utils.quantize_mxfp4_to_nvfp4" title="modelopt.torch.export.shard_cast_utils.quantize_mxfp4_to_nvfp4"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quantize_mxfp4_to_nvfp4</span></code></a></p></td>
 <td><p>Dequantize MXFP4 and requantize it to NVFP4 using an optional global amax.</p></td>
@@ -523,6 +539,29 @@ data-aria-dark="Switch to auto color mode">
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.export.shard_cast_utils.dequantize_fp8_ue8m0_to_bf16">
+<span class="sig-name descname"><span class="pre">dequantize_fp8_ue8m0_to_bf16</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weight</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validate_scales</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.shard_cast_utils.dequantize_fp8_ue8m0_to_bf16" title="Link to this definition">#</a></dt>
+<dd><p>Decode a native DSV4 FP8 matrix with square UE8M0 blocks into BF16.</p>
+<p>Uses square blocks of size <code class="docutils literal notranslate"><span class="pre">block</span></code>, including partial trailing blocks.
+Scales are uint8/int8 exponent bytes or float8_e8m0fnu, with no NaN scale codes.
+Set <code class="docutils literal notranslate"><span class="pre">validate_scales=False</span></code> only for immutable scales already checked at load time,
+to avoid synchronizing CUDA on repeated calls. Shape and dtype checks always run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>weight</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>scale</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>block</strong> (<em>int</em>)</p></li>
+<li><p><strong>validate_scales</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tensor</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.export.shard_cast_utils.dequantize_mxfp4_to_bf16">
 <span class="sig-name descname"><span class="pre">dequantize_mxfp4_to_bf16</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mxfp4_weight</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mxfp4_scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.shard_cast_utils.dequantize_mxfp4_to_bf16" title="Link to this definition">#</a></dt>
 <dd><p>Dequantize packed MXFP4 weights and E8M0 scales to BF16.</p>
@@ -553,6 +592,25 @@ data-aria-dark="Switch to auto color mode">
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.export.shard_cast_utils.quantize_bf16_to_fp8_ue8m0">
+<span class="sig-name descname"><span class="pre">quantize_bf16_to_fp8_ue8m0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weight</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.export.shard_cast_utils.quantize_bf16_to_fp8_ue8m0" title="Link to this definition">#</a></dt>
+<dd><p>Encode a finite BF16 matrix as native DSV4 FP8 weights and uint8 UE8M0 scales.</p>
+<p>Uses square blocks of size <code class="docutils literal notranslate"><span class="pre">block</span></code> and recomputes scales for the trained weights.
+Rejects values whose FP8 rounding would decode to nonfinite BF16.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>weight</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>block</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>tuple</em>[<em>Tensor</em>, <em>Tensor</em>]</p>
 </dd>
 </dl>
 </dd></dl>

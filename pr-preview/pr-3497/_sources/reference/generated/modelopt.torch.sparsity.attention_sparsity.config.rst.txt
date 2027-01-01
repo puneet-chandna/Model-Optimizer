@@ -33,6 +33,7 @@ config
    
       CalibrationConfig
       FlashSkipSoftmaxConfig
+      SolAttnAttributeConfig
       SparseAttentionAttributeConfig
       SparseAttentionConfig
       VSAAttributeConfig

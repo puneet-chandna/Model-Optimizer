@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>dataset_utils - Model Optimizer 0.0.1.dev1+g83249a85c</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="distributed" href="modelopt.torch.utils.distributed.html" /><link rel="prev" title="cpp_extension" href="modelopt.torch.utils.cpp_extension.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>dataset_utils - Model Optimizer 0.0.1.dev1+g11e5232aa</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="distributed" href="modelopt.torch.utils.distributed.html" /><link rel="prev" title="cpp_extension" href="modelopt.torch.utils.cpp_extension.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -144,6 +144,10 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.eval.html">eval</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="modelopt.eval.kld.html">kld</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -197,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -331,6 +336,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.model_quant.html">model_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.prq.html">prq</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
@@ -349,11 +355,13 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.hlm.html">hlm</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.solospec.html">solospec</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
 </ul>
@@ -634,7 +642,7 @@ model outputs).</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.utils.dataset_utils.get_dataset_dataloader">
-<span class="sig-name descname"><span class="pre">get_dataset_dataloader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cnn_dailymail'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">apply_chat_template</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pack</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distributed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampler_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.utils.dataset_utils.get_dataset_dataloader" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_dataset_dataloader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cnn_dailymail'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">apply_chat_template</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pack</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distributed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampler_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shuffle_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.utils.dataset_utils.get_dataset_dataloader" title="Link to this definition">#</a></dt>
 <dd><p>Get a dataloader with the dataset name and tokenizer of the target model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -646,28 +654,27 @@ an <code class="docutils literal notranslate"><span class="pre">int</span></code
 <li><p><strong>tokenizer</strong> (<em>PreTrainedTokenizerBase</em><em> | </em><em>None</em>) – Instance of HuggingFace tokenizer.</p></li>
 <li><p><strong>batch_size</strong> (<em>int</em>) – Batch size of the returned dataloader.</p></li>
 <li><p><strong>num_samples</strong> (<em>int</em><em> | </em><em>list</em><em>[</em><em>int</em><em>]</em>) – Number of samples from the dataset (interpreted as number of <em>output
-rows</em> in both <code class="docutils literal notranslate"><span class="pre">pack=False</span></code> and <code class="docutils literal notranslate"><span class="pre">pack=True</span></code> modes — in packed mode the
-loader oversamples raw text 16x to ensure enough docs to fill all rows).</p></li>
+rows</em> in both <code class="docutils literal notranslate"><span class="pre">pack=False</span></code> and <code class="docutils literal notranslate"><span class="pre">pack=True</span></code> modes — in packed mode it is each
+source’s target, which a source short of text may not fill).</p></li>
 <li><p><strong>max_sample_length</strong> (<em>int</em>) – Maximum length of a sample (or per-row length under <code class="docutils literal notranslate"><span class="pre">pack=True</span></code>).</p></li>
 <li><p><strong>device</strong> (<em>device</em><em> | </em><em>str</em><em> | </em><em>None</em>) – Target device for the returned dataloader.</p></li>
 <li><p><strong>include_labels</strong> (<em>bool</em>) – Whether to include labels in the dataloader (ignored when
 <code class="docutils literal notranslate"><span class="pre">pack=True</span></code>).</p></li>
 <li><p><strong>apply_chat_template</strong> (<em>bool</em>) – Whether to apply the chat template to the samples
 (if supported by the dataset).</p></li>
-<li><p><strong>pack</strong> (<em>bool</em>) – If True, use global-stream document packing (Megatron-LM pretraining
-style): all raw samples are concatenated into one EOS-separated token
-stream and sliced into uniform-length rows. Rows can (and usually do)
-start mid-document — this matches the distribution Megatron’s blended
-<code class="docutils literal notranslate"><span class="pre">.bin</span></code>/<code class="docutils literal notranslate"><span class="pre">.idx</span></code> pretraining uses, so the trained model has seen this
-pattern extensively. Non-final rows are fully real tokens (no pad); only
-the trailing partial row (when the stream runs out before reaching
-<code class="docutils literal notranslate"><span class="pre">num_samples</span></code> rows) is padded. Default <code class="docutils literal notranslate"><span class="pre">False</span></code> for backwards-compatibility
-with the prior one-doc-per-row tokenize-and-pad behavior; calibration
-callers should pass <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>pack</strong> (<em>bool</em>) – If True, use document packing (Megatron-LM pretraining style): each source’s
+raw samples (oversampled 16x, each truncated to four rows) are concatenated into
+its own EOS-separated token stream and sliced into up to <code class="docutils literal notranslate"><span class="pre">num_samples</span></code> full
+rows, with no pad; rows often start mid-document. Rows of different sources are
+then interleaved with a fixed seed. Default <code class="docutils literal notranslate"><span class="pre">False</span></code> for backwards-compatibility
+with the prior one-doc-per-row tokenize-and-pad behavior; calibration callers
+should pass <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
 <li><p><strong>distributed</strong> (<em>bool</em>) – If True, shard the dataset across ranks with a <code class="docutils literal notranslate"><span class="pre">DistributedSampler</span></code>
 (e.g. for data-parallel calibration). <code class="docutils literal notranslate"><span class="pre">sampler_kwargs</span></code> supplies <code class="docutils literal notranslate"><span class="pre">num_replicas</span></code>
 and <code class="docutils literal notranslate"><span class="pre">rank</span></code>.</p></li>
 <li><p><strong>sampler_kwargs</strong> (<em>dict</em><em> | </em><em>None</em>) – Keyword args for the <code class="docutils literal notranslate"><span class="pre">DistributedSampler</span></code> when <code class="docutils literal notranslate"><span class="pre">distributed=True</span></code>.</p></li>
+<li><p><strong>shuffle_seed</strong> (<em>int</em><em> | </em><em>None</em>) – Seed for a buffered shuffle of each dataset split before taking samples.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> takes the first rows of each split.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -681,7 +688,7 @@ and <code class="docutils literal notranslate"><span class="pre">rank</span></co
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.utils.dataset_utils.get_dataset_samples">
-<span class="sig-name descname"><span class="pre">get_dataset_samples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_samples</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">apply_chat_template</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.utils.dataset_utils.get_dataset_samples" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_dataset_samples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_samples</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">apply_chat_template</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shuffle_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.utils.dataset_utils.get_dataset_samples" title="Link to this definition">#</a></dt>
 <dd><p>Load a portion of a dataset with the dataset name and a given size.</p>
 <p>Supports both registered datasets (in <code class="docutils literal notranslate"><span class="pre">SUPPORTED_DATASET_CONFIG</span></code>) and arbitrary
 HuggingFace datasets.  Unregistered datasets are auto-detected by column names:
@@ -712,6 +719,8 @@ No tokenization is done and plain text is still returned.</p></li>
 <li><p><strong>split</strong> (<em>str</em><em> | </em><em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – Override the split(s) to load.  Accepts a single split name or a list.
 If <code class="docutils literal notranslate"><span class="pre">None</span></code>, uses the splits defined in <code class="docutils literal notranslate"><span class="pre">SUPPORTED_DATASET_CONFIG</span></code> for
 registered datasets, or <code class="docutils literal notranslate"><span class="pre">[&quot;train&quot;]</span></code> for unregistered datasets.</p></li>
+<li><p><strong>shuffle_seed</strong> (<em>int</em><em> | </em><em>None</em>) – Seed for a buffered shuffle of each streamed split before taking samples.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> takes the first rows of each split.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>

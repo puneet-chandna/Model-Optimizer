@@ -39,8 +39,10 @@ shard\_cast\_utils
    
       build_w13_amax_overrides
       build_w13_kmax_overrides
+      dequantize_fp8_ue8m0_to_bf16
       dequantize_mxfp4_to_bf16
       mxfp4_kmax
+      quantize_bf16_to_fp8_ue8m0
       quantize_mxfp4_to_nvfp4
       quantize_mxfp4_to_nvfp4_lossless
    

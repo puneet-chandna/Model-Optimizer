@@ -29,6 +29,10 @@ speculative
 
 
 
+   modelopt.torch.speculative.hlm
+
+
+
    modelopt.torch.speculative.losses
 
 
@@ -46,6 +50,10 @@ speculative
 
 
    modelopt.torch.speculative.plugins
+
+
+
+   modelopt.torch.speculative.solospec
 
 
 

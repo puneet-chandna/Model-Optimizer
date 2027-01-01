@@ -34,7 +34,9 @@ tensor\_quant
       DynamicBlockQuantizationFunction
       FP4CastSTEFunction
       FakeTensorQuantFunction
+      GroupedNVFP4FakeQuantFunction
       IntCastSTEFunction
+      NVFP4FP8UpcastFakeQuantFunction
       ScaledE4M3Function
       StackedNVFP4FakeQuantFunction
       StaticBlockwiseFP4FakeQuantFunction

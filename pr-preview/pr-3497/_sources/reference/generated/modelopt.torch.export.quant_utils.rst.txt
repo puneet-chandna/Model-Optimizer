@@ -39,6 +39,7 @@ quant\_utils
    
       adjust_attn_amax_values
       all_items_same
+      assert_prq_exportable
       from_quantized_weight
       fuse_prequant_layernorm
       fuse_prequant_to_linear
@@ -63,5 +64,6 @@ quant\_utils
       sync_tied_input_amax
       to_quantized_weight
       uses_iq_quantization
+      uses_prq_quantization
    
    

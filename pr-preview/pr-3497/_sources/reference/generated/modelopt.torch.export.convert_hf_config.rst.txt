@@ -38,5 +38,6 @@ convert\_hf\_config
       :nosignatures:
    
       convert_hf_quant_config_format
+      exclude_mtp_from_hf_config
    
    

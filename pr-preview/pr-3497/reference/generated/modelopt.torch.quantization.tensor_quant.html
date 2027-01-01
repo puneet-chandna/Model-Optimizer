@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>tensor_quant - Model Optimizer 0.0.1.dev1+g83249a85c</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="utils" href="modelopt.torch.quantization.utils.html" /><link rel="prev" title="repair_formats" href="modelopt.torch.quantization.repair_formats.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>tensor_quant - Model Optimizer 0.0.1.dev1+g11e5232aa</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="utils" href="modelopt.torch.quantization.utils.html" /><link rel="prev" title="repair_formats" href="modelopt.torch.quantization.repair_formats.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -144,6 +144,10 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.env.html">env</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modelopt.eval.html">eval</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="modelopt.eval.kld.html">kld</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -197,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="modelopt.torch.html">torch</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -331,6 +336,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.model_quant.html">model_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.prq.html">prq</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.qtensor.html">qtensor</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair.html">repair</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
@@ -349,11 +355,13 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.hlm.html">hlm</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.solospec.html">solospec</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
 </ul>
@@ -428,9 +436,19 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.FakeTensorQuantFunction.symbolic"><code class="docutils literal notranslate"><span class="pre">FakeTensorQuantFunction.symbolic()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction"><code class="docutils literal notranslate"><span class="pre">GroupedNVFP4FakeQuantFunction</span></code></a><ul>
+<li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction.backward"><code class="docutils literal notranslate"><span class="pre">GroupedNVFP4FakeQuantFunction.backward()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction.forward"><code class="docutils literal notranslate"><span class="pre">GroupedNVFP4FakeQuantFunction.forward()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.IntCastSTEFunction"><code class="docutils literal notranslate"><span class="pre">IntCastSTEFunction</span></code></a><ul>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.IntCastSTEFunction.backward"><code class="docutils literal notranslate"><span class="pre">IntCastSTEFunction.backward()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.IntCastSTEFunction.forward"><code class="docutils literal notranslate"><span class="pre">IntCastSTEFunction.forward()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction"><code class="docutils literal notranslate"><span class="pre">NVFP4FP8UpcastFakeQuantFunction</span></code></a><ul>
+<li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction.backward"><code class="docutils literal notranslate"><span class="pre">NVFP4FP8UpcastFakeQuantFunction.backward()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction.forward"><code class="docutils literal notranslate"><span class="pre">NVFP4FP8UpcastFakeQuantFunction.forward()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.ScaledE4M3Function"><code class="docutils literal notranslate"><span class="pre">ScaledE4M3Function</span></code></a><ul>
@@ -454,7 +472,9 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.fake_tensor_quant"><code class="docutils literal notranslate"><span class="pre">fake_tensor_quant()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.fp4_cast_ste"><code class="docutils literal notranslate"><span class="pre">fp4_cast_ste()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.fp8_eager"><code class="docutils literal notranslate"><span class="pre">fp8_eager()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.grouped_nvfp4_fake_quant"><code class="docutils literal notranslate"><span class="pre">grouped_nvfp4_fake_quant()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.int_cast_ste"><code class="docutils literal notranslate"><span class="pre">int_cast_ste()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.nvfp4_fp8_upcast_fake_quant"><code class="docutils literal notranslate"><span class="pre">nvfp4_fp8_upcast_fake_quant()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.scaled_e4m3"><code class="docutils literal notranslate"><span class="pre">scaled_e4m3()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.scaled_e4m3_impl"><code class="docutils literal notranslate"><span class="pre">scaled_e4m3_impl()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.stacked_nvfp4_fake_quant"><code class="docutils literal notranslate"><span class="pre">stacked_nvfp4_fake_quant()</span></code></a></li>
@@ -517,8 +537,14 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.FakeTensorQuantFunction" title="modelopt.torch.quantization.tensor_quant.FakeTensorQuantFunction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FakeTensorQuantFunction</span></code></a></p></td>
 <td><p>Fake version of TensorQuantFunction use CUDA extension.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.IntCastSTEFunction" title="modelopt.torch.quantization.tensor_quant.IntCastSTEFunction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IntCastSTEFunction</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction" title="modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupedNVFP4FakeQuantFunction</span></code></a></p></td>
+<td><p>Fake-quantize separate expert weights with straight-through gradients.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.IntCastSTEFunction" title="modelopt.torch.quantization.tensor_quant.IntCastSTEFunction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IntCastSTEFunction</span></code></a></p></td>
 <td><p>Integer quantization cast with STE backward, analogous to FP4CastSTEFunction.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction" title="modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NVFP4FP8UpcastFakeQuantFunction</span></code></a></p></td>
+<td><p>Dynamic NVFP4 fake quantization read back as FP8, as engines that upcast NVFP4 to FP8 do.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.quantization.tensor_quant.ScaledE4M3Function" title="modelopt.torch.quantization.tensor_quant.ScaledE4M3Function"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScaledE4M3Function</span></code></a></p></td>
 <td><p>E4M3fy input with scale.</p></td>
@@ -626,6 +652,25 @@ data-aria-dark="Switch to auto color mode">
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GroupedNVFP4FakeQuantFunction</span></span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Function</span></code></p>
+<p>Fake-quantize separate expert weights with straight-through gradients.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction.backward">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">backward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">grads</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction.backward" title="Link to this definition">#</a></dt>
+<dd><p>Pass each expert’s gradient through without concatenating the gradients.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction.forward">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amax</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">weights</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.GroupedNVFP4FakeQuantFunction.forward" title="Link to this definition">#</a></dt>
+<dd><p>Return one quantized view per expert, skipping the stack for packed weights.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.IntCastSTEFunction">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IntCastSTEFunction</span></span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.IntCastSTEFunction" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Function</span></code></p>
@@ -640,6 +685,25 @@ data-aria-dark="Switch to auto color mode">
 <dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.IntCastSTEFunction.forward">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bits</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unsigned</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">narrow_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.IntCastSTEFunction.forward" title="Link to this definition">#</a></dt>
 <dd><p>Forward pass: clamp-round to integer range.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NVFP4FP8UpcastFakeQuantFunction</span></span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Function</span></code></p>
+<p>Dynamic NVFP4 fake quantization read back as FP8, as engines that upcast NVFP4 to FP8 do.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction.backward">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">backward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grad_outputs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction.backward" title="Link to this definition">#</a></dt>
+<dd><p>Implements straight through estimation with clipping.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction.forward">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pass_through_bwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.NVFP4FP8UpcastFakeQuantFunction.forward" title="Link to this definition">#</a></dt>
+<dd><p>Forward method; the global scale is the FP8 tensor scale <code class="docutils literal notranslate"><span class="pre">amax</span> <span class="pre">/</span> <span class="pre">448</span></code>.</p>
 </dd></dl>
 
 </dd></dl>
@@ -745,8 +809,18 @@ data-aria-dark="Switch to auto color mode">
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.grouped_nvfp4_fake_quant">
+<span class="sig-name descname"><span class="pre">grouped_nvfp4_fake_quant</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.grouped_nvfp4_fake_quant" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.int_cast_ste">
 <span class="sig-name descname"><span class="pre">int_cast_ste</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.int_cast_ste" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.quantization.tensor_quant.nvfp4_fp8_upcast_fake_quant">
+<span class="sig-name descname"><span class="pre">nvfp4_fp8_upcast_fake_quant</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.quantization.tensor_quant.nvfp4_fp8_upcast_fake_quant" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py function">

@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PyTorch Quantization - Model Optimizer 0.0.1.dev1+g83249a85c</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Loading Hugging Face models across ranks" href="_distributed_loading.html" /><link rel="prev" title="Best practices to choose the right quantization methods" href="_choosing_quant_methods.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PyTorch Quantization - Model Optimizer 0.0.1.dev1+g11e5232aa</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Loading Hugging Face models across ranks" href="_distributed_loading.html" /><link rel="prev" title="Best practices to choose the right quantization methods" href="_choosing_quant_methods.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
@@ -144,6 +144,10 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.env.html">env</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.eval.html">eval</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/generated/modelopt.eval.kld.html">kld</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.onnx.html">onnx</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../reference/generated/modelopt.onnx.autocast.html">autocast</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.onnx.autocast.convert.html">convert</a></li>
@@ -197,6 +201,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/generated/modelopt.torch.html">torch</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.html">distill</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.bypass.html">modelopt.torch.distill.bypass</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.config.html">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.distillation.html">distillation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.distill.distillation_model.html">distillation_model</a></li>
@@ -331,6 +336,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.model_quant.html">model_quant</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.nn.html">nn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.prq.html">prq</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.qtensor.html">qtensor</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.repair.html">repair</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.quantization.repair_formats.html">repair_formats</a></li>
@@ -349,11 +355,13 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.hlm.html">hlm</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.mode.html">mode</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.plugins.html">plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.solospec.html">solospec</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../reference/generated/modelopt.torch.speculative.utils.html">utils</a></li>
 </ul>
@@ -521,10 +529,41 @@ It should wrap around the calibration dataloader and the model.</p>
 </span><span data-line="3"><span class="n">mtq</span><span class="o">.</span><span class="n">print_quant_summary</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
 </span></pre></div>
 </div>
-<p>After PTQ, the model can be exported to ONNX with the normal PyTorch ONNX export flow.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">torch</span><span class="o">.</span><span class="n">onnx</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">sample_input</span><span class="p">,</span> <span class="n">onnx_file</span><span class="p">)</span>
+<p>After PTQ, ModelOpt’s helper supplies the operator translations and weight
+postprocessing required by the <code class="docutils literal notranslate"><span class="pre">torch.export</span></code>-based ONNX workflow.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">modelopt.torch._deploy.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">OnnxBytes</span><span class="p">,</span> <span class="n">get_onnx_bytes_and_metadata</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">sample_input</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">data_loader</span><span class="p">))</span>
+</span><span data-line="4"><span class="n">onnx_bytes</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">get_onnx_bytes_and_metadata</span><span class="p">(</span>
+</span><span data-line="5">    <span class="n">model</span><span class="p">,</span>
+</span><span data-line="6">    <span class="p">(</span><span class="n">sample_input</span><span class="p">,),</span>
+</span><span data-line="7">    <span class="n">dynamo_export</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span data-line="8"><span class="p">)</span>
+</span><span data-line="9"><span class="n">OnnxBytes</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">onnx_bytes</span><span class="p">)</span><span class="o">.</span><span class="n">write_to_disk</span><span class="p">(</span><span class="s2">"onnx_model"</span><span class="p">)</span>
 </span></pre></div>
 </div>
+<p>Dynamo export supports FP8, INT8, INT4 AWQ, MXFP8, NVFP4, and mixed
+FP8-plus-NVFP4 AutoQuant on canonical Linear, MatMul, or Gemm weight paths, and
+FP8 or INT8 Conv weights.
+Omitting <code class="docutils literal notranslate"><span class="pre">onnx_opset</span></code> selects opset 23 for Dynamo export and opset 20 for the
+legacy default; explicit Dynamo opsets below 23 are rejected.</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_onnx_bytes_and_metadata</span></code> is the supported interface because it owns Dynamo
+capture, quantization lowering, and packed-weight postprocessing. Direct
+<code class="docutils literal notranslate"><span class="pre">torch.onnx.export(...,</span> <span class="pre">dynamo=True)</span></code> calls are unsupported for ModelOpt-quantized
+models, and a failed Dynamo export does not fall back to the legacy exporter. Set
+<code class="docutils literal notranslate"><span class="pre">dynamo_export=False</span></code> to select the legacy path explicitly.</p>
+<p>Static quantized weights may use constant reshapes, casts, or a transpose around
+the quantization marker, but must feed exactly one Linear, MatMul, or Gemm. FP8
+and INT8 Conv weights must feed one Conv, through at most one Cast.
+Shared quantized weights, fanout, arbitrary weight views, <code class="docutils literal notranslate"><span class="pre">dynamic_axes</span></code>, and
+block-quantized activation ranks other than 2 or 3 are unsupported and fail
+closed. The supported mixed AutoQuant configuration is FP8 plus NVFP4. A model
+uses one Conv format: FP8 alongside FP8, NVFP4, or MXFP8 layers, and INT8
+alongside INT8 or INT4 AWQ layers.</p>
+<p>FP8, INT8, MXFP8, NVFP4, and mixed FP8-plus-NVFP4 ViT models can be built and
+executed with TensorRT on hardware that supports the selected precision (NVFP4
+requires Blackwell). INT4 AWQ is limited to ONNX export and checker validation;
+do not request a TensorRT build for it.</p>
 <p>ModelOpt also supports direct export of Huggingface or Megatron-Bridge/Megatron-LM LLM models to TensorRT-LLM for deployment.
 Please see <a class="reference internal" href="../deployment/1_tensorrt_llm.html"><span class="doc">TensorRT-LLM Deployment</span></a> for more details.</p>
 <div class="admonition note">
